@@ -134,7 +134,7 @@ export function JoinUs() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-8 right-8 z-40 px-6 py-4 rounded-full bg-millennium-accent text-millennium-dark font-bold shadow-[0_0_20px_rgba(255,209,102,0.4)] hover:scale-105 transition-transform md:hidden"
+            className="fixed bottom-6 left-6 z-40 px-6 py-4 rounded-full bg-millennium-accent text-millennium-dark font-bold shadow-[0_0_20px_rgba(255,209,102,0.4)] hover:scale-105 transition-transform md:hidden"
           >
             Join Us
           </motion.button>
