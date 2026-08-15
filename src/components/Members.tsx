@@ -10,26 +10,26 @@ const roles = ["Executives", "Board"];
 
 const allMembers = [
   // Executives — President + 2 Secretaries (real photos)
-  { id: 1,  name: "Anirudh Vijayan",    role: "President",                              image: "/gallery/Rtr.Anirudh%20Vijayan.jpeg", position: "center" },
-  { id: 2,  name: "Sree Shanmuga Priya",role: "Secretary — Administration",             image: "/gallery/Rtr.Sree%20Shanmuga%20Priya%20M.jpeg" },
-  { id: 3,  name: "Afraz Ahmed",        role: "Secretary — Communication",              image: "/gallery/Rtr.Afraz%20Ahmed.jpeg" },
+  { id: 1, name: "Rtr. Anirudh Vijayan", role: "President", image: "/gallery/Rtr.Anirudh%20Vijayan.jpeg", position: "center" },
+  { id: 2, name: "Rtr. Sree Shanmuga Priya", role: "Secretary — Administration", image: "/gallery/Rtr.Sree%20Shanmuga%20Priya%20M.jpeg" },
+  { id: 3, name: "Rtr. Afraz Ahmed", role: "Secretary — Communication", image: "/gallery/Rtr.Afraz%20Ahmed.jpeg" },
 
   // Board — all other office bearers
-  { id: 4,  name: "PP. Abhijeet",       role: "Advisor",                                image: "/gallery/Rtr.Abhijeeth.JPG" },
-  { id: 5,  name: "IPP. Darshini",      role: "Immediate Past President",               image: "/gallery/Rtr.Dharshini.jpeg", position: "center top 20%" },
-  { id: 6,  name: "Aaradhya",           role: "Vice President",                         image: "/gallery/Rtr.Aaradhya.jpeg" },
-  { id: 7,  name: "Krithika",           role: "Treasurer",                              image: "/gallery/Rtr.kiruthika.jpeg" },
-  { id: 8,  name: "Armaan",             role: "Sergeant at Arms",                       image: "/gallery/Rtr.Armaan.jpeg" },
-  { id: 9,  name: "Sri Sundeep Krishna",role: "Membership Chair",                       image: "/gallery/Rtr.Sundeep%20krishna.jpeg" },
-  { id: 10, name: "PP. Sam Joel Sarath",role: "Club Learning Facilitator",              image: "/gallery/Rtr.Sam%20Joel.jpeg" },
-  { id: 11, name: "Charumathi",         role: "Community Service Director",             image: "/gallery/Rtr.Charumathi.jpeg" },
-  { id: 12, name: "Loganathan",         role: "Young Leaders Contact / Foundation Chair", image: "/gallery/Rtr.Logan.jpeg" },
-  { id: 13, name: "Pooja Sri",          role: "Club Service Director",                  image: "/gallery/Rtr.Pooja%20Sri.jpeg" },
-  { id: 14, name: "Rachel Carolina",    role: "Professional Service Director",          image: "/gallery/Rtr.Rachel%20Carolina_.jpeg" },
-  { id: 15, name: "Thirisana",          role: "All Avenue Chair",                       image: "/gallery/Rtr.Thirisana.jpeg" },
-  { id: 16, name: "Divya Shivani",      role: "Public Relations",                       image: "/gallery/Rtr.Divya%20Shivani_.jpeg" },
-  { id: 17, name: "Vaishnu Devi",       role: "District Priority Project",              image: "/gallery/Rtr.Vaishnu%20devi.jpeg", position: "center top 20%" },
-  { id: 18, name: "Mahathi Amudhan",    role: "International Service Director",         image: "/gallery/Rtr.Mahathi%20Amudhan.jpeg" },
+  { id: 4, name: "PP. Abhijeet", role: "Advisor", image: "/gallery/Rtr.Abhijeeth.JPG" },
+  { id: 5, name: "IPP. Darshini", role: "Immediate Past President", image: "/gallery/Rtr.Dharshini.jpeg", position: "center top 20%" },
+  { id: 6, name: "Aaradhya", role: "Vice President", image: "/gallery/Rtr.Aaradhya.jpeg" },
+  { id: 7, name: "Krithika", role: "Treasurer", image: "/gallery/Rtr.kiruthika.jpeg" },
+  { id: 8, name: "Armaan", role: "Sergeant at Arms", image: "/gallery/Rtr.Armaan.jpeg" },
+  { id: 9, name: "Sri Sundeep Krishna", role: "Membership Chair", image: "/gallery/Rtr.Sundeep%20krishna.jpeg" },
+  { id: 10, name: "PP. Sam Joel Sarath", role: "Club Learning Facilitator", image: "/gallery/Rtr.Sam%20Joel.jpeg" },
+  { id: 11, name: "Charumathi", role: "Community Service Director", image: "/gallery/Rtr.Charumathi.jpeg" },
+  { id: 12, name: "Loganathan", role: "Young Leaders Contact / Foundation Chair", image: "/gallery/Rtr.Logan.jpeg" },
+  { id: 13, name: "Pooja Sri", role: "Club Service Director", image: "/gallery/Rtr.Pooja%20Sri.jpeg" },
+  { id: 14, name: "Rachel Carolina", role: "Professional Service Director", image: "/gallery/Rtr.Rachel%20Carolina_.jpeg" },
+  { id: 15, name: "Thirisana", role: "All Avenue Chair", image: "/gallery/Rtr.Thirisana.jpeg" },
+  { id: 16, name: "Divya Shivani", role: "Public Relations", image: "/gallery/Rtr.Divya%20Shivani_.jpeg" },
+  { id: 17, name: "Vaishnu Devi", role: "District Priority Project", image: "/gallery/Rtr.Vaishnu%20devi.jpeg", position: "center top 20%" },
+  { id: 18, name: "Mahathi Amudhan", role: "International Service Director", image: "/gallery/Rtr.Mahathi%20Amudhan.jpeg" },
 ];
 
 function MemberCard({ member, isCinematic = false }: { member: typeof allMembers[0]; isCinematic?: boolean }) {
@@ -183,21 +183,21 @@ export function Members() {
                 }
 
                 return (
-                  <div 
-                    key={member.id} 
+                  <div
+                    key={member.id}
                     className={cn("shrink-0", wrapperClass)}
                   >
                     {isPresident && filter === "Executives" ? (
                       <div className="w-[190px] sm:w-[220px] md:w-[240px]">
-                        <MemberCard 
-                          member={member} 
-                          isCinematic={true} 
+                        <MemberCard
+                          member={member}
+                          isCinematic={true}
                         />
                       </div>
                     ) : (
-                      <MemberCard 
-                        member={member} 
-                        isCinematic={false} 
+                      <MemberCard
+                        member={member}
+                        isCinematic={false}
                       />
                     )}
                   </div>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -97,100 +96,6 @@ function TimelineItem({
   );
 }
 
-// ─── Portrait card (right side) ─────────────────────────────────────────────
-function PortraitCard() {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const mouseXSpring = useSpring(x, { stiffness: 100, damping: 20 });
-  const mouseYSpring = useSpring(y, { stiffness: 100, damping: 20 });
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["12deg", "-12deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-12deg", "12deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      initial={{ opacity: 0, scale: 0.85, y: 40 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      animate={{ y: [0, -12, 0] }}
-      // @ts-expect-error - mixing animate and transition
-      transition2={{
-        y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
-      }}
-      className="relative w-3/4 max-w-[200px] md:w-full md:max-w-[280px] mx-auto cursor-none"
-    >
-      {/* Glow halo */}
-      <div className="absolute -inset-4 rounded-3xl bg-millennium-accent/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      {/* Glass frame */}
-      <div
-        className="relative rounded-3xl overflow-hidden border border-millennium-accent/40 shadow-[0_0_60px_rgba(255,209,102,0.15),inset_0_0_30px_rgba(255,209,102,0.04)]"
-        style={{ transform: "translateZ(20px)" }}
-      >
-        {/* Gold gradient top edge */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-millennium-accent to-transparent z-10" />
-
-        {/* Portrait image */}
-        <div className="relative aspect-[3/4] bg-gradient-to-br from-[#0d2252] to-[#071a3d] overflow-hidden">
-          <Image
-            src="/founder.png"
-            alt="Rtn. Nirmal — Charter President"
-            fill
-            sizes="(max-width: 768px) 200px, 280px"
-            loading="lazy"
-            className="object-cover object-top"
-          />
-          {/* Bottom vignette */}
-          <div className="absolute bottom-0 left-0 right-0 h-2/5 bg-gradient-to-t from-[#071a3d] via-[#071a3d]/60 to-transparent pointer-events-none" />
-        </div>
-
-        {/* Name plate */}
-        <div
-          className="absolute bottom-0 left-0 right-0 p-6 text-center"
-          style={{ transform: "translateZ(40px)" }}
-        >
-          <p className="text-xs tracking-[0.35em] text-millennium-accent uppercase font-semibold mb-1">
-            Charter President
-          </p>
-          <p className="text-xl font-bold text-white">Rtn. Nirmal</p>
-        </div>
-
-        {/* Glassmorphism overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-millennium-accent/5 pointer-events-none" />
-      </div>
-
-      {/* Bottom gold line sweep */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-px overflow-hidden rounded-full"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5, delay: 0.5 }}
-      >
-        <div className="w-full h-full bg-gradient-to-r from-transparent via-millennium-accent to-transparent" />
-      </motion.div>
-    </motion.div>
-  );
-}
-
 // ─── Main Component ──────────────────────────────────────────────────────────
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -258,27 +163,18 @@ export function About() {
           </p>
         </div>
 
-        {/* ── Asymmetric split ────────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+        {/* Story timeline */}
+        <div className="max-w-2xl flex flex-col gap-0 pt-4">
+          {milestones.map((m, i) => (
+            <TimelineItem key={m.label} label={m.label} value={m.value} index={i} />
+          ))}
 
-          {/* LEFT: Story timeline */}
-          <div className="flex flex-col gap-0 pt-4">
-            {milestones.map((m, i) => (
-              <TimelineItem key={m.label} label={m.label} value={m.value} index={i} />
-            ))}
-
-            {/* Final dot (no line below) */}
-            <div className="flex gap-8 items-start">
-              <div className="flex flex-col items-center flex-shrink-0 pt-1">
-                <div className="w-4 h-4 rounded-full border-2 border-millennium-accent shadow-[0_0_20px_rgba(255,209,102,0.6)] bg-millennium-dark" />
-              </div>
-              <p className="text-sm text-white/30 italic pt-1">The story continues…</p>
+          {/* Final dot (no line below) */}
+          <div className="flex gap-8 items-start">
+            <div className="flex flex-col items-center flex-shrink-0 pt-1">
+              <div className="w-4 h-4 rounded-full border-2 border-millennium-accent shadow-[0_0_20px_rgba(255,209,102,0.6)] bg-millennium-dark" />
             </div>
-          </div>
-
-          {/* RIGHT: Portrait card */}
-          <div className="flex justify-center lg:justify-end lg:sticky lg:top-32">
-            <PortraitCard />
+            <p className="text-sm text-white/30 italic pt-1">The story continues…</p>
           </div>
         </div>
 
