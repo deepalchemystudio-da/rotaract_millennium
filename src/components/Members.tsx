@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -66,10 +67,19 @@ function MemberCard({ member, isCinematic = false }: { member: typeof allMembers
       )}
     >
       <div
-        className="absolute inset-2 rounded-xl bg-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        style={{ backgroundImage: `url(${member.image})`, backgroundPosition: member.position || "center", transform: "translateZ(30px)" }}
+        className="absolute inset-2 rounded-xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]"
+        style={{ transform: "translateZ(30px)" }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-millennium-dark/90 via-millennium-dark/30 to-transparent rounded-xl" />
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          sizes="(max-width: 768px) 170px, 240px"
+          loading="lazy"
+          className="object-cover rounded-xl"
+          style={{ objectPosition: member.position || "center" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-millennium-dark/90 via-millennium-dark/30 to-transparent rounded-xl pointer-events-none" />
       </div>
       <div
         className="absolute bottom-3 left-2 right-2 md:bottom-6 md:left-6 md:right-6 text-center transition-all duration-300 group-hover:-translate-y-2"

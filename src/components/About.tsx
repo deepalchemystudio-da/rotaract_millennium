@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 function Particles() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {[...Array(28)].map((_, i) => (
+      {[...Array(12)].map((_, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full bg-millennium-accent/10"
@@ -148,14 +149,17 @@ function PortraitCard() {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-millennium-accent to-transparent z-10" />
 
         {/* Portrait image */}
-        <div className="relative aspect-[3/4] bg-gradient-to-br from-[#0d2252] to-[#071a3d]">
-          <img
+        <div className="relative aspect-[3/4] bg-gradient-to-br from-[#0d2252] to-[#071a3d] overflow-hidden">
+          <Image
             src="/founder.png"
             alt="Rtn. Nirmal — Charter President"
-            className="w-full h-full object-cover object-top"
+            fill
+            sizes="(max-width: 768px) 200px, 280px"
+            loading="lazy"
+            className="object-cover object-top"
           />
           {/* Bottom vignette */}
-          <div className="absolute bottom-0 left-0 right-0 h-2/5 bg-gradient-to-t from-[#071a3d] via-[#071a3d]/60 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-2/5 bg-gradient-to-t from-[#071a3d] via-[#071a3d]/60 to-transparent pointer-events-none" />
         </div>
 
         {/* Name plate */}

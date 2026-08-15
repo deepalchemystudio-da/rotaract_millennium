@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,46 +20,54 @@ export function Hero() {
   useEffect(() => {
     if (!containerRef.current || !videoRef.current || !contentRef.current) return;
 
-    // Parallax effect for background video
-    gsap.to(videoRef.current, {
-      yPercent: 30,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    });
+    const ctx = gsap.context(() => {
+      // Parallax effect for background video/image
+      gsap.to(videoRef.current, {
+        yPercent: 30,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
 
-    // Content fade out on scroll
-    gsap.to(contentRef.current, {
-      y: 100,
-      opacity: 0,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    });
+      // Content fade out on scroll
+      gsap.to(contentRef.current, {
+        y: 100,
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, containerRef);
 
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section ref={containerRef} className="relative w-full h-screen overflow-hidden bg-millennium-dark flex items-center justify-center">
-      {/* Background Video / Image placeholder */}
+      {/* Background Video / Image with priority loading */}
       <div 
         ref={videoRef} 
-        className="absolute inset-0 -top-[10%] h-[120%] w-full bg-[#051026]"
+        className="absolute inset-0 -top-[10%] h-[120%] w-full bg-[#051026] overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070')] bg-cover bg-center opacity-30 mix-blend-luminosity" />
-        <div className="absolute inset-0 bg-gradient-to-t from-millennium-dark via-millennium-dark/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-millennium-dark via-transparent to-millennium-dark/50" />
+        <Image
+          src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070"
+          alt="Hero background"
+          fill
+          priority
+          sizes="100vw"
+          quality={75}
+          className="object-cover object-center opacity-30 mix-blend-luminosity"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-millennium-dark via-millennium-dark/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-millennium-dark via-transparent to-millennium-dark/50 pointer-events-none" />
       </div>
 
       {/* Particles Overlay (Placeholder) */}

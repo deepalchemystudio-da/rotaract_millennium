@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -73,12 +74,16 @@ export function SignatureProjects() {
                 style={{ flex: isHovered ? 3 : isAnyHovered ? 1 : 2 }}
               >
 
-                <div
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  loading="lazy"
                   className={cn(
-                    "absolute inset-0 bg-cover bg-center transition-transform duration-1000",
+                    "object-cover object-center transition-transform duration-1000",
                     isHovered ? "scale-110" : "scale-100"
                   )}
-                  style={{ backgroundImage: `url(${project.image})` }}
                 />
 
                 {/* Overlay */}

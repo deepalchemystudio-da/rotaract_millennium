@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const InstagramIcon = ({ size = 24 }: { size?: number }) => (
@@ -45,10 +46,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 shadow-[0_0_20px_rgba(255,209,102,0.2)]">
-                <img
+              <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 relative shadow-[0_0_20px_rgba(255,209,102,0.2)]">
+                <Image
                   src="/logo.png"
                   alt="Rotaract Club of Coimbatore Millennium"
+                  width={56}
+                  height={56}
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>

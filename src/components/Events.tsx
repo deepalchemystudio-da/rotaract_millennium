@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -87,9 +88,13 @@ export function Events() {
               className="relative rounded-3xl overflow-hidden group cursor-pointer h-[300px] md:h-[420px]"
             >
               {/* Background image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                style={{ backgroundImage: `url(${event.image})` }}
+              <Image
+                src={event.image}
+                alt={event.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                loading="lazy"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-110"
               />
 
               {/* Dark gradient — strong at bottom */}

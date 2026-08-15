@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 export function Preloader() {
@@ -19,16 +20,16 @@ export function Preloader() {
     // Prevent scrolling while preloader is active
     document.body.style.overflow = "hidden";
 
-    // Simulate loading progress
+    // Faster progress simulation — reaches 100% in ~600ms instead of 1.5s
     const interval = setInterval(() => {
       setLoading((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        return prev + Math.floor(Math.random() * 15) + 1;
+        return Math.min(prev + Math.floor(Math.random() * 25) + 10, 100);
       });
-    }, 150);
+    }, 80);
 
     return () => clearInterval(interval);
   }, []);
@@ -49,22 +50,22 @@ export function Preloader() {
       tl.to(logoRef.current, {
         scale: 1.5,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.6,
         ease: "power3.in"
-      }, "+=0.2")
+      }, "+=0.1")
       .to(textRef.current, {
         y: 20,
         opacity: 0,
-        duration: 0.5,
+        duration: 0.4,
         ease: "power2.in"
-      }, "-=0.6")
+      }, "-=0.5")
       .to(containerRef.current, {
         yPercent: -100,
-        duration: 1,
+        duration: 0.8,
         ease: "expo.inOut"
       }, "-=0.2");
     }
-  }, [loading]);
+  }, [loading, complete]);
 
   if (complete) return null;
 
@@ -85,10 +86,13 @@ export function Preloader() {
           <div className="absolute inset-0 rounded-full border border-millennium-accent/20 animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]" />
           <div className="absolute inset-[-8px] rounded-full border border-millennium-accent/30 animate-[spin_8s_linear_infinite]" />
           {/* Official Logo */}
-          <img 
+          <Image
             src="/logo.png" 
             alt="Rotaract Club of Coimbatore Millennium" 
-            className="w-36 h-36 object-contain relative z-10 rounded-full"
+            width={144}
+            height={144}
+            priority
+            className="object-contain relative z-10 rounded-full"
           />
         </div>
 
@@ -98,7 +102,7 @@ export function Preloader() {
           </div>
           <div className="mt-4 h-[2px] w-48 bg-white/10 overflow-hidden rounded-full">
             <div 
-              className="h-full bg-millennium-accent transition-all duration-300 ease-out rounded-full"
+              className="h-full bg-millennium-accent transition-all duration-200 ease-out rounded-full"
               style={{ width: `${Math.min(loading, 100)}%` }}
             />
           </div>

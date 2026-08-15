@@ -7,6 +7,8 @@ import { CustomCursor } from "@/components/CustomCursor";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {

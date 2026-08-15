@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./ui/MagneticButton";
 import { cn } from "@/lib/utils";
@@ -72,10 +73,13 @@ export function Navbar() {
         <div className="container mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="relative z-10 flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-full overflow-hidden transition-transform duration-500 group-hover:scale-110 flex-shrink-0">
-              <img 
+            <div className="w-10 h-10 rounded-full overflow-hidden transition-transform duration-500 group-hover:scale-110 flex-shrink-0 relative">
+              <Image 
                 src="/logo.png" 
                 alt="Rotaract Club of Coimbatore Millennium Logo" 
+                width={40}
+                height={40}
+                priority
                 className="w-full h-full object-cover"
               />
             </div>
@@ -117,6 +121,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileOpen(true)}
               className="lg:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-white/80 hover:text-white transition-colors"
+              aria-label="Open mobile menu"
             >
               <Menu size={20} />
             </button>
@@ -137,10 +142,12 @@ export function Navbar() {
             {/* Top Bar */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
-                  <img 
+                <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 relative">
+                  <Image 
                     src="/logo.png" 
                     alt="Rotaract Club of Coimbatore Millennium Logo" 
+                    width={32}
+                    height={32}
                     className="w-full h-full object-cover"
                   />
                 </div>

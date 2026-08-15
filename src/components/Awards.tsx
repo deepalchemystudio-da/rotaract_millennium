@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, X } from "lucide-react";
 
@@ -79,12 +80,15 @@ export function Awards() {
             onClick={() => setSelectedAward(award)}
             className="relative shrink-0 w-[280px] md:w-[350px] aspect-video rounded-md overflow-hidden cursor-pointer group snap-start bg-white/5"
           >
-            <img
+            <Image
               src={award.img}
               alt={award.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              fill
+              sizes="(max-width: 768px) 280px, 350px"
+              loading="lazy"
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 pointer-events-none" />
 
             <div className="absolute bottom-4 left-4 right-4">
               <span className="text-xs font-bold text-millennium-accent uppercase tracking-wider mb-1 block">
@@ -130,17 +134,20 @@ export function Awards() {
               <button
                 onClick={() => setSelectedAward(null)}
                 className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black transition-colors"
+                aria-label="Close award modal"
               >
                 <X size={20} />
               </button>
 
               <div className="w-full aspect-[21/9] relative">
-                <img
+                <Image
                   src={selectedAward.img}
                   alt={selectedAward.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a32] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1a32] via-transparent to-transparent pointer-events-none" />
               </div>
 
               <div className="p-8 md:p-12 -mt-16 relative z-10">
